@@ -55,18 +55,34 @@ namespace backend.Services
         // Editar
         public async Task<Response<PersonaDto>> UpdatePersonaAsync(int id, PersonaDto dto)
         {
-            var personaExistente = await _context.Personas.FindAsync(id);
-            if (personaExistente == null)
-                return new Response<PersonaDto>(null, false, $"No se encontró persona con Id {id}");
+            try
+            {
+                if (id != dto.Id)
+                    return new Response<PersonaDto>(null, false, "El id del body no coincide con la URL");
 
-            _mapper.Map(dto, personaExistente); 
+                var personaExistente = await _context.Personas.FindAsync(id);
+                if (personaExistente == null)
+                    return new Response<PersonaDto>(null, false, $"No se encontró persona con Id {id}");
 
-            _context.Personas.Update(personaExistente);
-            await _context.SaveChangesAsync();
+                personaExistente.Nombre = dto.Nombre;
+                personaExistente.Apellido = dto.Apellido;
+                personaExistente.DocumentoIdentidad = dto.DocumentoIdentidad;
+                personaExistente.TipoDocumento = dto.TipoDocumento;
+                personaExistente.Correo = dto.Correo;
+                personaExistente.Telefono = dto.Telefono;
 
-            var personaDto = _mapper.Map<PersonaDto>(personaExistente);
-            return new Response<PersonaDto>(personaDto, true, "Persona actualizada exitosamente");
+                await _context.SaveChangesAsync();
+
+                var personaDto = _mapper.Map<PersonaDto>(personaExistente);
+                return new Response<PersonaDto>(personaDto, true, "Persona actualizada exitosamente");
+            }
+            catch (Exception ex)
+            {
+                return new Response<PersonaDto>(null, false, $"Error al actualizar la persona: {ex.Message}");
+            }
         }
+
+
 
         // Eliminar
         public async Task<Response<bool>> DeletePersonaAsync(int id)

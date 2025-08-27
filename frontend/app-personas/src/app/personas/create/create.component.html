@@ -1,1 +1,84 @@
-<p>create works!</p>
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card p-4 shadow-sm" style="max-width: 600px; width: 100%;">
+    <h3 class="text-center mb-4">Crear nueva persona</h3>
+    <form [formGroup]="personaForm" (ngSubmit)="onSubmit()">
+      
+      <div class="row">
+        <!-- Nombre -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" formControlName="nombre" class="form-control" 
+                 [ngClass]="{'is-invalid': f['nombre'].touched && f['nombre'].invalid}" />
+          <div *ngIf="f['nombre'].touched && f['nombre'].invalid" class="invalid-feedback">
+            <div *ngIf="f['nombre'].errors?.['required']">El nombre es obligatorio</div>
+            <div *ngIf="f['nombre'].errors?.['minlength']">Mínimo 3 caracteres</div>
+          </div>
+        </div>
+
+        <!-- Apellido -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Apellido</label>
+          <input type="text" formControlName="apellido" class="form-control" 
+                 [ngClass]="{'is-invalid': f['apellido'].touched && f['apellido'].invalid}" />
+          <div *ngIf="f['apellido'].touched && f['apellido'].invalid" class="invalid-feedback">
+            <div *ngIf="f['apellido'].errors?.['required']">El apellido es obligatorio</div>
+            <div *ngIf="f['apellido'].errors?.['minlength']">Mínimo 3 caracteres</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Documento -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Documento</label>
+          <input type="text" formControlName="documentoIdentidad" class="form-control" 
+                 [ngClass]="{'is-invalid': f['documentoIdentidad'].touched && f['documentoIdentidad'].invalid}" />
+          <div *ngIf="f['documentoIdentidad'].touched && f['documentoIdentidad'].invalid" class="invalid-feedback">
+            Documento obligatorio
+          </div>
+        </div>
+
+        <!-- Tipo Documento -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Tipo Documento</label>
+          <input type="text" formControlName="tipoDocumento" class="form-control" 
+                 [ngClass]="{'is-invalid': f['tipoDocumento'].touched && f['tipoDocumento'].invalid}" />
+          <div *ngIf="f['tipoDocumento'].touched && f['tipoDocumento'].invalid" class="invalid-feedback">
+            Tipo de documento obligatorio
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Correo -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Correo</label>
+          <input type="email" formControlName="correo" class="form-control" 
+                 [ngClass]="{'is-invalid': f['correo'].touched && f['correo'].invalid}" />
+          <div *ngIf="f['correo'].touched && f['correo'].invalid" class="invalid-feedback">
+            <div *ngIf="f['correo'].errors?.['required']">Correo obligatorio</div>
+            <div *ngIf="f['correo'].errors?.['email']">Correo no válido</div>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Teléfono</label>
+          <input type="text" formControlName="telefono" class="form-control" 
+                 [ngClass]="{'is-invalid': f['telefono'].touched && f['telefono'].invalid}" />
+          <div *ngIf="f['telefono'].touched && f['telefono'].invalid" class="invalid-feedback">
+            Teléfono obligatorio
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón -->
+      <div class="text-center mt-3">
+        <button class="btn btn-primary px-5" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Creando...' : 'Crear Persona' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

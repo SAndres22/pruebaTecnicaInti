@@ -1,1 +1,42 @@
-<p>details works!</p>
+<div class="container mt-4" *ngIf="!loading && persona; else loadingOrError">
+  <div class="card shadow-sm mx-auto" style="max-width: 500px; width: 100%;">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Detalles de la Persona</h4>
+    </div>
+    <div class="card-body">
+      <dl class="row">
+        <dt class="col-sm-4">Nombre:</dt>
+        <dd class="col-sm-8">{{ persona.nombre }}</dd>
+
+        <dt class="col-sm-4">Apellido:</dt>
+        <dd class="col-sm-8">{{ persona.apellido }}</dd>
+
+        <dt class="col-sm-4">Documento:</dt>
+        <dd class="col-sm-8">{{ persona.tipoDocumento }} - {{ persona.documentoIdentidad }}</dd>
+
+        <dt class="col-sm-4">Correo:</dt>
+        <dd class="col-sm-8">{{ persona.correo }}</dd>
+
+        <dt class="col-sm-4">Teléfono:</dt>
+        <dd class="col-sm-8">{{ persona.telefono }}</dd>
+      </dl>
+    </div>
+    <div class="card-footer text-end">
+      <a routerLink="/personas" class="btn btn-secondary me-2">Volver</a>
+      <a [routerLink]="['/personas/edit', persona.id]" class="btn btn-warning me-2">Editar</a>
+      <button (click)="deletePersona(persona.id)" class="btn btn-danger">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<ng-template #loadingOrError>
+  <div class="text-center mt-5">
+    <div *ngIf="loading" class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p *ngIf="error" class="text-danger mt-3">{{ error }}</p>
+  </div>
+</ng-template>
+
